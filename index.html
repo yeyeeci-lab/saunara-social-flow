@@ -37,6 +37,7 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 64px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip.addp{background:var(--bur);color:#fff;border-color:var(--bur)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
 .cal .h{background:var(--champ);padding:8px 10px;font-size:13px;font-weight:500}
@@ -48,7 +49,7 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 64px}
 .tag:hover{background:light-dark(#EADDC8,#3D2B21)}
 .tag small{display:block;color:var(--soft);font-size:12px}
 .tag .st{float:right;font-size:11px;padding:0 6px;border-radius:99px;background:var(--line)}
-.tag .st.ok{background:var(--olive);color:#fff}.tag .st.ch{background:var(--bur);color:#fff}
+.tag .st.ok,.meta .st.ok{background:var(--olive);color:#fff}.st.rv{background:#B9A38E;color:#fff}.meta .st{font-size:13px;border-radius:99px;padding:4px 10px;background:var(--line)}.meta .st.ch{background:var(--bur);color:#fff}.tag .st.ch{background:var(--bur);color:#fff}
 .tag.dim{opacity:.35}
 .list{display:none;margin-top:8px}
 .list .tag{margin-bottom:8px;font-size:15px;padding:10px 12px}
@@ -72,6 +73,18 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 64px}
 .shot .t{color:var(--soft);font-size:13px;white-space:nowrap}
 .shot i{color:var(--soft);font-style:normal}
 .cap{white-space:pre-wrap;background:light-dark(#F6EFE4,#241812);border-radius:10px;padding:12px 14px;font-size:15px}
+.pdh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:34px 0 6px}
+.pdh h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:clamp(26px,4vw,34px)}
+.pdh p{margin:0;color:var(--soft);font-size:15px}
+.pdw{display:grid;gap:16px;margin-top:14px}
+.pd{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:18px clamp(14px,3vw,24px)}
+.pd .meta{margin-bottom:6px}
+.pd h3.pt{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,27px);line-height:1.15;margin:4px 0 10px;color:var(--ink)}
+.pd .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px}
+@media(max-width:760px){.pd .cols{grid-template-columns:minmax(0,1fr)}}
+.pd .blk{margin:12px 0}
+.pd .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pd .acts button{margin:0}
 .note{border-left:3px solid var(--olive);padding:8px 12px;background:light-dark(#EEF0E0,#262719);border-radius:0 8px 8px 0;font-size:15px}
 .lock{border-left-color:var(--taupe);background:light-dark(#F3EADC,#33241C)}
 .copy{border:1px solid var(--line);background:none;border-radius:8px;padding:6px 12px;font-size:13px;float:right;min-height:36px}
@@ -89,6 +102,10 @@ textarea,input[type=text]{width:100%;font:16px/1.45 Jost,sans-serif;border:1px s
 .ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;margin:8px 0 0 6px}
 .edbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
 .edited{background:var(--olive)!important;color:#fff}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.egrid label{display:grid;gap:4px;font-size:13px;color:var(--soft)}.egrid .wide{grid-column:1/-1}
+.egrid input,.egrid select{width:100%;font:16px Jost,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:44px}
+.ghost.danger{color:var(--bur);border-color:var(--bur)}
 .sendfb{margin-top:12px;background:#F4EBDD;color:#591D2A;border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:600}
 .fbdlg{position:fixed;inset:0;background:rgba(30,15,10,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}.fbdlg.open{display:flex}
 .fbdlg>div{background:var(--card);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
@@ -104,7 +121,7 @@ textarea,input[type=text]{width:100%;font:16px/1.45 Jost,sans-serif;border:1px s
 .fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;border-top:1px solid var(--line);padding:10px 0;font-size:15px}
 .fix .was{color:var(--soft)}
 @media(max-width:600px){.fix{grid-template-columns:minmax(0,1fr)}}
-.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.phase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.phase{grid-template-columns:minmax(0,1fr)}}
 .phase div{border-top:4px solid var(--c);background:var(--card);border-radius:10px;padding:14px}
 .phase b{font-family:"Cormorant Garamond",serif;font-size:21px;display:block}
@@ -141,7 +158,7 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
     <div>
       <div class="brand">Social Flow · Saunara · Instagram @saunara.au</div>
       <h1>December launch calendar</h1>
-      <p>Pre-launch posts up to 7 Dec are scheduled and locked. Everything from 8 to 23 Dec is the revised direction. Tap any post for copy, scripts and feedback.</p>
+      <p>Launch is Mon 7 Dec when the website goes live: the hat is revealed that morning and every post from then on shows it with a Shop Now call to action. Tap any post for copy, scripts and feedback. Press ✎ Edit to change anything: date, time, format, pillar, script, slides or caption.</p>
     </div>
     <div><div class="stats" id="stats"></div><button class="sendfb" id="sendFb">Send feedback to Yesi</button></div>
   </div>
@@ -155,6 +172,8 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
   <div class="legend" id="legend"></div>
   <div class="cal" id="cal"></div>
   <div class="list" id="list"></div>
+  <div class="pdh"><h2>Every post in full</h2><p>Captions, hashtags, scripts and slides. Use the filters above to show one phase.</p></div>
+  <div class="pdw" id="details"></div>
   <footer>Times are Sydney (AEDT). Items marked <span class="tbc">TBC</span> need a detail from the client before posting.</footer>
 </section>
 
@@ -169,16 +188,15 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
       <div class="card">
         <h2>Launch plan used for the revision</h2>
         <div class="phase">
-          <div style="--c:var(--taupe)"><b>Tease</b>30 Nov to 7 Dec<br><small>Scheduled. Mood, merino, silhouette. Locked.</small></div>
-          <div style="--c:var(--bur)"><b>Reveal</b>8 to 13 Dec<br><small>Hat worn on camera, why a sauna hat, launch day Fri 11 Dec, founders' story.</small></div>
-          <div style="--c:var(--olive)"><b>Sell &amp; gift</b>14 to 23 Dec<br><small>How to wear, merino vs cotton, FAQ, gift guide, last-order date, Christmas note.</small></div>
+                    <div style="--c:var(--bur)"><b>Launch &amp; product</b>7 to 13 Dec<br><small>Reveal on Mon 7 Dec (website live), product up close, benefits, merino, how to wear, founders' story. Hat shown and Shop Now on every post.</small></div>
+          <div style="--c:var(--olive)"><b>Sell &amp; gift</b>14 to 23 Dec<br><small>Hat on vs off, gift guide, texture, UGC, last-order date, FAQ, Christmas note.</small></div>
         </div>
-        <p style="margin-top:14px">Launch day is set to <b>Fri 11 Dec</b> because that's where your sheet already places "Meet the Saunara Sauna Hat". If the shop opens on a different day, only posts 10 to 12 move.</p>
+        <p style="margin-top:14px">Launch day is <b>Mon 7 Dec</b>, the day the website goes live. Nothing before it shows the hat, so the launch Reel is a genuine reveal. If the website date moves, move the 7 Dec posts with it and shift the rest of launch week by the same number of days.</p>
       </div>
     </div>
     <div>
       <div class="card">
-        <h2>Format mix, 8 to 23 Dec</h2>
+        <h2>Format mix, 7 to 23 Dec</h2>
         <div id="mix"></div>
         <p style="font-size:14px;color:var(--soft)">The AI draft had 0 Reels after 7 Dec. Reels now carry the product: on a head, in the heat, in hands.</p>
       </div>
@@ -189,7 +207,7 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
           <li>Say something concrete each time: the wool, the fit, the feeling, the gift.</li>
           <li>Australian, warm, plain. Short lines. No "elevate", "unlock", "game-changer".</li>
           <li>Benefits always use "helps". No medical or "prevents damage" claims.</li>
-          <li>Every post from 11 Dec ends with a real action: link in bio, save, tag someone, DM.</li>
+          <li>Every post from 7 Dec ends with a real action: link in bio, save, tag someone, DM.</li>
         </ul>
       </div>
       <div class="card">
@@ -233,7 +251,7 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
       <div style="font-size:14px;opacity:.8">Brand overview</div>
       <h2>Saunara. The art of slowing down.</h2>
       <p>A sauna ritual brand rooted in warmth, comfort, natural materials and wellbeing. Saunara turns an ordinary sauna session into a mindful ritual, helping people feel more comfortable, protected and present.</p>
-      <p style="font-size:14px;opacity:.75">Brand kit by Guzel Social, prepared for Crown Beauty &amp; Spa.</p>
+      <p style="font-size:14px;opacity:.75">Brand kit by Guzel Social, prepared for Saunara.</p>
     </div>
     <div class="facts">
       <div><b>Sauna hat</b><span>Hero product</span></div>
@@ -298,7 +316,7 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
         <ul>
           <li>Warm timber saunas in low golden light, with steam</li>
           <li>Felt texture close-ups with the embroidered wave mark</li>
-          <li>Hats in oat/cream and brown</li>
+          <li>Hats in dark green and red wine, one size, $69</li>
           <li>Props: river stones, hibiscus tea, matcha, burgundy towels, greenery with water drops, deep red lilies</li>
           <li>People shot from behind or side-on: skin, shoulders, the hat</li>
           <li>Linen and paper textures with a burgundy seal (as in the first IG post)</li>
@@ -329,137 +347,136 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
   <div class="sh-body" id="shBody"></div>
 </aside>
 
-<script id="sf-state" type="application/json">{"fb":{},"chk":{},"ed":{}}</script>
+<script id="sf-state" type="application/json">{"fb": {"7": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "11": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "12": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "13": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "14": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "16": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "18": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "20": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "23": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "8": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "9": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "10": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "15": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "17": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "19": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "21": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "22": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}}, "chk": {}, "ed": {}, "add": {}, "del": {}}</script>
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let STATE;try{STATE=JSON.parse(document.getElementById('sf-state').textContent)}catch(e){STATE={fb:{},chk:{}}}
-STATE.fb=STATE.fb||{};STATE.chk=STATE.chk||{};STATE.ed=STATE.ed||{};
-try{const loc=JSON.parse(localStorage.getItem('sf-saunara')||'null');if(loc&&!window.__shared){for(const k in loc.fb)if(!STATE.fb[k])STATE.fb[k]=loc.fb[k];for(const k in loc.chk)if(!(k in STATE.chk))STATE.chk[k]=loc.chk[k];STATE.ed=STATE.ed||{};for(const k in (loc.ed||{}))if(!STATE.ed[k])STATE.ed[k]=loc.ed[k]}}catch(e){}
+STATE.fb=STATE.fb||{};STATE.chk=STATE.chk||{};STATE.ed=STATE.ed||{};STATE.add=STATE.add||{};STATE.del=STATE.del||{};
+const newer=(a,b)=>!a||(b&&String(b.at||'')>String(a.at||''));
+try{const loc=JSON.parse(localStorage.getItem('sf-saunara-v2')||'null');if(loc){
+  for(const k of ['fb','ed','add'])for(const id in (loc[k]||{}))if(newer(STATE[k][id],loc[k][id]))STATE[k][id]=loc[k][id];
+  for(const id in (loc.del||{}))if(newer(STATE.del[id],loc.del[id]))STATE.del[id]=loc.del[id];
+  for(const k in (loc.chk||{}))STATE.chk[k]=loc.chk[k];
+  for(const id in STATE.del)if(STATE.del[id]&&STATE.del[id].undo)delete STATE.del[id];}}catch(e){}
 
-const PH={tease:{n:'Tease (scheduled)',c:'#B9A38E'},reveal:{n:'Reveal & launch',c:'#591D2A'},sell:{n:'Sell & gift',c:'#51532D'}};
+const PH={tease:{n:'Tease (scheduled)',c:'#B9A38E'},reveal:{n:'Launch & product',c:'#591D2A'},sell:{n:'Sell & gift',c:'#51532D'}};
 const TBC=t=>`<span class="tbc">${t}</span>`;
 const P=[
-{id:1,d:'2026-11-30',t:'6:30pm',f:'Static Post',pl:'Brand Awareness & Teaser',ph:'tease',lock:1,ti:'Teaser 01: Something warm is coming',copy:['A NEW RITUAL BEGINS.','A softer kind of comfort… INTRODUCING SAUNARA.'],cap:'Some of the best moments begin when we slow down… Stay close 🤎',note:'Scheduled. No changes.'},
-{id:2,d:'2026-12-01',t:'6:30pm',f:'Carousel',pl:'Wellness Education',ph:'tease',lock:1,ti:'Sauna is more than just heat',copy:['5 slides: a moment to pause / reconnect / embrace the warmth / make room for your ritual'],note:'Scheduled. No changes.'},
-{id:3,d:'2026-12-02',t:'6:30pm',f:'Reel',pl:'Product Teaser',ph:'tease',lock:1,ti:'Wellness and sauna-ritual visuals',copy:['Ladle, steam, timber: "A sauna ritual"'],note:'Scheduled. No changes.'},
-{id:4,d:'2026-12-03',t:'6:30pm',f:'Static Post',pl:'Product & Material Education',ph:'tease',lock:1,ti:'Teaser 02: 100% Australian Merino Wool',copy:['Natural by texture. Soft to the touch. Made with intention.'],note:'Scheduled. No changes.'},
-{id:5,d:'2026-12-05',t:'9:00am',f:'Story Set',pl:'Community & Engagement',ph:'tease',lock:1,ti:'What does your sauna ritual look like?',copy:['3 frames: how do you unwind / what makes a ritual complete (poll) / stay tuned'],note:'Scheduled. No changes.'},
-{id:6,d:'2026-12-07',t:'6:30pm',f:'Static Post',pl:'Product Teaser',ph:'tease',lock:1,ti:'Teaser 03: A little more comfort in the heat',copy:['First product silhouette. "Coming soon"'],note:'Scheduled. Last pre-launch post. Everything after this is revised.'},
 
-{id:7,d:'2026-12-08',t:'6:30pm',f:'Reel',pl:'Product Teaser',ph:'reveal',ti:'First look: the hat, in the heat',
-vis:'First time the hat is worn on camera. Face turned away, golden timber light, steam. 12 to 15 sec. Trending soft/ambient audio, no voiceover.',
-script:[['0 to 2s','Close-up: hands lift the hat off a folded burgundy towel. Felt texture catches the light.','On screen: "Four days."'],['2 to 5s','Slow tilt up the back of a woman sitting on the top bench; she pulls the hat down over her hair.',''],['5 to 9s','Ladle of water over the stones, steam rolls across frame. She leans back, shoulders drop.','On screen: "Your sauna, a little more comfortable."'],['9 to 13s','Detail: the stitched Saunara wave on the side of the hat, steam drifting past.','On screen: "Saunara · Friday 11 December"']],
-cap:'We\'ve been wearing these in our own sessions for months. Friday, they\'re yours too.\n\nSaunara sauna hat · 100% Australian Merino wool.\nTurn on notifications so you don\'t miss launch day 🤎',
-tags:'#Saunara #SaunaHat #SaunaAustralia #ComingSoon #MerinoWool #SaunaLife',
-note:'New. The AI draft never shows the hat being worn before launch. This gives people a reason to care about Friday.'},
-
-{id:8,d:'2026-12-09',t:'6:30pm',f:'Carousel',pl:'Product Education',ph:'reveal',ti:'Why wear a hat in a sauna?',
-vis:'Oat background, Melodrama headlines, one product or texture photo per slide. Slide 1 = the hat on a timber bench.',
-copy:[['WHY DO PEOPLE WEAR A HAT IN THE SAUNA?','It\'s not just for the photo.'],['HEAT RISES.','Your head sits in the hottest part of the room, and it\'s often the first thing to feel "done".'],['YOUR HAIR WILL THANK YOU.','A wool hat helps shield hair from direct heat, so it feels less dry afterwards.'],['WHY WOOL, OF ALL THINGS?','Wool insulates. It slows heat reaching your head, so you can stay comfortable a little longer.'],['OURS ARRIVE THIS FRIDAY.','100% Australian Merino wool. Turn on notifications 🤎']],
-cap:'"Isn\'t a wool hat in a sauna… hotter?" is the question we get the most.\n\nHeat rises, so your head takes the most of it. Wool slows that heat down, which is why sauna-goers in Finland have worn felt hats for generations. Less heat on your scalp and hair, more time enjoying the session.\n\nSave this for your next sauna. Ours land Friday.',
-tags:'#Saunara #SaunaHat #SaunaTips #SaunaAustralia #MerinoWool #Wellness',
-note:'Rewritten. Fixed: the AI slide 4 repeated a line from the 1 Dec carousel; the Monday draft also said "Meet the Saunara Sauna Hat" two days before the reveal. Now answers the real objection ("isn\'t that hotter?").'},
-
-{id:9,d:'2026-12-10',t:'7:00pm',f:'Story Set',pl:'Community & Engagement',ph:'reveal',ti:'Countdown: tomorrow',
-copy:[['Frame 1','Countdown sticker "Saunara launch, Fri 11 Dec". Steam video background.'],['Frame 2','Poll: "Which would you pick?" Oat / Brown Earth (use the two colours in the product photos, confirm names)'],['Frame 3','Question box: "What do you want to know before tomorrow?" Answers feed the FAQ on 22 Dec.']],
-note:'New. Builds the reminder list and collects real questions for the FAQ carousel.'},
-
-{id:10,d:'2026-12-11',t:'7:00am',f:'Reel',pl:'Product Showcase & Launch',ph:'reveal',ti:'LAUNCH: Meet Saunara',
-vis:'Hero reel. 20 to 25 sec. Unboxing into first wear. Packaging photos from "Photos Hats + packaging" can open it. Calm piano/ambient audio. Optional founder voiceover (recorded on phone is fine).',
-script:[['0 to 3s','Top-down: the Saunara box on linen, hands untie it.','VO: "We made the hat we wanted for our own sessions."'],['3 to 7s','Hat lifted out, turned slowly: felt, crown loop, embroidered wave.','On screen: "100% Australian Merino wool"'],['7 to 12s','Walking into the sauna, hat on, towel over shoulder. Door closes behind.','VO: "Soft, warm, and it keeps the heat off your head and hair."'],['12 to 18s','On the bench, eyes closed. Water on the stones, steam.','On screen: "Born from our rituals. Created for your comfort."'],['18 to 23s','Both colourways side by side on the bench.','On screen: "Saunara sauna hat · Shop now, link in bio"']],
-cap:'It\'s here. Meet Saunara 🤎\n\nWe started wearing sauna hats for our own sessions and couldn\'t go back. So we made one: 100% Australian Merino wool, soft on the skin, and made to keep the heat off your head and hair while you relax.\n\nAvailable now, link in bio.\nBorn from our rituals, created for your comfort.',
+{id:7,d:'2026-12-07',t:'7:00am',f:'Reel',pl:'Product Showcase & Launch',ph:'reveal',ti:'LAUNCH: Meet Saunara (the reveal)',
+vis:'Hero reel and the first time the hat is fully shown. 20 to 25 sec. Box on linen, unboxing into first wear, hat clearly in frame. Calm piano/ambient audio. Optional founder voiceover (phone is fine). Use the launch creative already in Drive if it matches.',
+script:[['0 to 3s','Top-down: the Saunara box on linen, hands untie it.','VO: "We made the hat we wanted for our own sessions."'],['3 to 7s','Hat lifted out and turned slowly: felt, crown loop, embroidered wave. Hat fills the frame.','On screen: "Meet Saunara"'],['7 to 12s','Walking into the sauna, hat on, towel over shoulder. Door closes behind.','On screen: "100% Australian Merino wool"'],['12 to 18s','On the bench, eyes closed. Water on the stones, steam.','VO: "Soft, warm, and it helps keep the heat off your head and hair."'],['18 to 23s','Both colourways side by side on the bench.','On screen: "Shop now · link in bio"']],
+cap:'It\'s here. Meet Saunara 🤎\n\nWe started wearing sauna hats for our own sessions and couldn\'t go back. So we made one: 100% Australian Merino wool, soft on the skin, and made to help keep the heat off your head and hair while you relax.\n\nShop now, link in bio.\nBorn from our rituals, created for your comfort.',
 tags:'#Saunara #SaunaHat #NewLaunch #AustralianMerinoWool #SaunaAustralia #SaunaLife #SelfCare',
-note:'Rewritten from the AI "product reveal" static into a Reel, moved to launch morning so it gets the full day. Clear shop CTA added (missing in the draft).'},
+note:'Moved to Mon 7 Dec, the day the website goes live. Nothing before this shows the hat, so this is the genuine reveal. Clear Shop Now CTA. Approved by Mel.'},
 
-{id:11,d:'2026-12-11',t:'6:30pm',f:'Carousel',pl:'Product Showcase & Launch',ph:'reveal',ti:'The Saunara sauna hat, up close',
-vis:'Clean product shots on oat/champagne background. One detail per slide.',
-copy:[['THE SAUNARA SAUNA HAT.','Now available.'],['THE WOOL.','100% Australian Merino. Naturally soft, breathable and insulating.'],['THE SHAPE.','A classic sauna-hat crown that sits low over your ears and hair. Size: '+TBC('one size / sizes?')],['THE COLOURS.',TBC('Colour names')+'. Pick the one that matches your ritual.'],['HOW TO GET YOURS.','Link in bio · '+TBC('price')+' · ships Australia-wide '+TBC('shipping')]],
-cap:'Everything you need to know, in five slides.\n\nMerino wool, a shape that sits comfortably low, and two colours made to look good on a timber bench. Questions? Drop them below and we\'ll answer every one.\n\nShop via the link in bio 🤎',
+{id:8,d:'2026-12-07',t:'6:30pm',f:'Carousel',pl:'Product Showcase & Launch',ph:'reveal',ti:'The Saunara sauna hat, up close',
+vis:'Clean product shots on oat/champagne background. Hat clearly shown on every slide, one detail per slide.',
+copy:[['THE SAUNARA SAUNA HAT.','Available now.'],['THE WOOL.','100% Australian Merino. Naturally soft, breathable and insulating.'],['THE SHAPE.','A classic sauna-hat crown that sits low over your ears and hair. One size.'],['THE COLOURS.','Dark green or red wine. $69.'],['SHOP NOW.','Link in bio to find out.']],
+cap:'Everything you need to know, in five slides.\n\nMerino wool, one size that sits comfortably low, and two colours: dark green and red wine. Questions? Drop them below and we\'ll answer every one.\n\nShop now, link in bio 🤎',
 tags:'#Saunara #SaunaHat #AustralianMerinoWool #SaunaEssentials #ShopSmall',
-note:'New. The AI draft never gave practical info (price, size, colours, where to buy). Launch day needs it.'},
+rev:1,note:'Revised 4 Dec (Mel): slide 3 one size only, slide 4 colours dark green and red wine with price $69, shipping info removed and replaced with "Link in bio to find out."'},
 
-{id:12,d:'2026-12-12',t:'9:00am',f:'Story Set',pl:'Product Education & Engagement',ph:'reveal',ti:'Meet Saunara + ask us anything',
-copy:[['Frame 1','"MEET SAUNARA. Your new sauna essential." Product photo. Link sticker → shop.'],['Frame 2','Repost of launch Reel with "In case you missed it".'],['Frame 3','Quiz sticker: "What\'s the hat made of?" Cotton / Merino wool ✓ / Polyester'],['Frame 4','Question box: "Ask us anything about Saunara".']],
-note:'Kept from the AI draft (it stopped after frame 1) and completed with a link sticker and quiz.'},
+{id:9,d:'2026-12-08',t:'9:00am',f:'Story Set',pl:'Product Showcase & Engagement',ph:'reveal',ti:'It\'s here: shop + ask us anything',
+copy:[['Frame 1','"MEET SAUNARA. Your new sauna essential." Hat clearly shown. Link sticker "Shop now" → website.'],['Frame 2','Repost of the launch Reel with "In case you missed it".'],['Frame 3','Poll: "Which colour is yours?" Dark green / Red wine'],['Frame 4','Question box: "Ask us anything about Saunara". Answers feed the FAQ carousel on 22 Dec.']],
+rev:1,note:'Revised 4 Dec (Mel): frame 3 poll shows the two colours, dark green and red wine.'},
 
-{id:13,d:'2026-12-13',t:'8:30am',f:'Carousel',pl:'Brand Story & Identity',ph:'reveal',ti:'It started with a ritual: our story',
-vis:'Warm, personal. If possible use a real photo of the founders in or near a sauna (backs to camera is fine). Otherwise moodboard imagery.',
-copy:[['IT STARTED WITH A RITUAL.','And a feeling worth sharing.'],['A SHARED LOVE FOR SAUNA.','For us, sauna is the part of the week where nothing else gets in.'],['THE HAT CAME FIRST.','We bought our first sauna hat '+TBC('where/when')+'. Sessions felt easier on our hair and scalp, and we stayed in longer.'],['SO WE MADE OUR OWN.','In 100% Australian Merino wool, the way we wanted it.'],['THIS IS SAUNARA.','From our rituals to yours, with love.']],
-cap:'Every brand starts somewhere. Ours started on a sauna bench.\n\nWe\'d been going for years before someone handed us a sauna hat, and we noticed straight away how much more comfortable a session felt. Saunara is the hat we wished we\'d had from the start.\n\nThank you for the love on launch week. This is only the beginning 🤎',
-tags:'#Saunara #OurStory #SmallBusinessAustralia #SaunaAustralia #SaunaHat',
-note:'Kept (strongest piece in the AI draft) and moved to after launch so new followers get the "why". Asked for one real detail from the founders to stop it sounding generic.'},
+{id:10,d:'2026-12-08',t:'6:30pm',f:'Carousel',pl:'Product Education',ph:'reveal',ti:'Why wear a hat in a sauna?',
+vis:'Oat background, Melodrama headlines. Slide 1 = the Saunara hat on a timber bench, clearly shown.',
+copy:[['IT\'S MORE THAN JUST A TREND.','Here\'s why people wear a hat in the sauna.'],['HEAT RISES.','Your head is exposed to more intense heat, which can make your sauna experience less comfortable.'],['YOUR HAIR WILL THANK YOU.','A wool hat helps shield hair from direct heat, so it feels less dry afterwards.'],['WHY WOOL, OF ALL THINGS?','Wool insulates. It helps slow heat reaching your head, so you can stay comfortable a little longer.'],['MEET THE SAUNARA HAT.','100% Australian Merino wool. Shop now, link in bio 🤎']],
+cap:'"Isn\'t a wool hat in a sauna… hotter?" is the question we get the most.\n\nHeat rises, so your head takes the most of it. Wool slows that heat down, which is why sauna-goers in Finland have worn felt hats for generations. Less heat on your scalp and hair, more time enjoying the session.\n\nSave this for your next sauna. Shop the Saunara hat via the link in bio.',
+tags:'#Saunara #SaunaHat #SaunaTips #SaunaAustralia #MerinoWool #Wellness',
+rev:1,note:'Revised 4 Dec (Mel): slide 1 headline "It\'s more than just a trend.", slide 2 copy replaced with Mel\'s line about head heat.'},
 
-{id:14,d:'2026-12-14',t:'6:30pm',f:'Reel',pl:'Product Education',ph:'sell',ti:'How to wear a sauna hat (there\'s a right way)',
-vis:'Talking-to-camera or text-on-screen tutorial, 15 to 20 sec. Mirror or change-room setting, then sauna.',
-script:[['0 to 2s','Hat held up to camera.','On screen: "You\'re probably wearing your sauna hat wrong"'],['2 to 6s','Pull it on so it covers the tops of the ears and all the hair.','On screen: "1. Low over your ears, hair tucked in"'],['6 to 10s','Hands splash the hat with a little cool water first.','On screen: "2. Dampen it with cool water first. Feels amazing"'],['10 to 14s','Sitting on bench, hat on, relaxed.','On screen: "3. Keep it on the whole session"'],['14 to 18s','Hat hanging on a hook to dry after.','On screen: "4. Hang it to air-dry after. That\'s it."']],
-cap:'Four small things that make a big difference 🤎\n\nLow over the ears, a splash of cool water, keep it on, and hang it up to dry after.\n\nSave this for your next session, and send it to your sauna buddy.',
-tags:'#Saunara #SaunaTips #SaunaHat #HowTo #SaunaAustralia #Wellness',
-note:'New, product-focused and save-worthy. Confirm the dampening tip and care steps with the client.'},
+{id:11,d:'2026-12-09',t:'6:30pm',f:'Reel',pl:'Product Showcase',ph:'reveal',ti:'The hat, in the heat',
+vis:'Product in use. Hat clearly visible the whole time, face turned away, golden timber light, steam. 12 to 15 sec. Soft ambient audio, no voiceover.',
+script:[['0 to 2s','Close-up: hands lift the hat off a folded burgundy towel. Felt texture catches the light.','On screen: "Your new sauna essential"'],['2 to 5s','Slow tilt up the back of a woman on the top bench; she pulls the hat down over her hair.',''],['5 to 9s','Ladle of water over the stones, steam rolls across frame. She leans back, shoulders drop.','On screen: "A little more comfortable in the heat"'],['9 to 13s','Detail: the stitched Saunara wave on the side of the hat, steam drifting past.','On screen: "Saunara · Shop now, link in bio"']],
+cap:'This is what it was made for.\n\nSaunara sauna hat · 100% Australian Merino wool.\nShop now, link in bio 🤎',
+tags:'#Saunara #SaunaHat #SaunaAustralia #MerinoWool #SaunaLife',
+note:'Was the pre-launch "First look" teaser. Moved after the reveal so the hat is never shown before launch, now with a Shop Now CTA.'},
 
-{id:15,d:'2026-12-15',t:'6:30pm',f:'Carousel',pl:'Product & Material Education',ph:'sell',ti:'Why merino and not cotton?',
-copy:[['WHY MERINO, NOT COTTON?','The fabric matters more than you think.'],['COTTON HOLDS HEAT AND SWEAT.','It gets damp and heavy fast.'],['MERINO INSULATES.','The fibres trap air, slowing heat on its way to your head.'],['IT\'S SOFT ON SKIN.','Fine Australian Merino. No itch.'],['NATURAL, FROM HERE.','100% Australian Merino wool. That\'s what your Saunara hat is made of.']],
-cap:'Not all sauna hats are made the same.\n\nWe chose 100% Australian Merino because it does what a sauna hat should: insulate, breathe, and feel soft against your skin. Swipe for the difference.',
+{id:12,d:'2026-12-10',t:'6:30pm',f:'Carousel',pl:'Product & Material Education',ph:'reveal',ti:'Why merino and not cotton?',
+copy:[['WHY MERINO, NOT COTTON?','The fabric matters more than you think.'],['COTTON HOLDS HEAT AND SWEAT.','It gets damp and heavy fast.'],['MERINO INSULATES.','The fibres trap air, helping slow heat on its way to your head.'],['IT\'S SOFT ON SKIN.','Fine Australian Merino. No itch.'],['THE SAUNARA HAT.','100% Australian Merino wool. Shop now, link in bio.']],
+cap:'Not all sauna hats are made the same.\n\nWe chose 100% Australian Merino because it does what a sauna hat should: insulate, breathe, and feel soft against your skin. Swipe for the difference, then shop yours via the link in bio.',
 tags:'#Saunara #MerinoWool #AustralianMerino #NaturalFibres #SaunaHat',
-note:'New. Turns the 3 Dec merino teaser into a proper reason to buy.'},
+note:'Moved into launch week. Turns the 3 Dec merino teaser into a reason to buy, with the hat on the last slide.'},
 
-{id:16,d:'2026-12-16',t:'6:30pm',f:'Static Post',pl:'Product Showcase & Launch',ph:'sell',ti:'Texture close-up',
-vis:'Macro shot of the felt with a single drop of water or soft steam. Very minimal text, bottom third.',
-copy:[['SOFT ENOUGH TO FORGET IT\'S THERE.','Saunara · 100% Australian Merino wool']],
-cap:'Close up, so you can almost feel it.\n\nLink in bio 🤎',
-tags:'#Saunara #Texture #MerinoWool #SaunaHat',
-note:'New. Pure aesthetic post that keeps the feed looking like the moodboard between education posts.'},
+{id:13,d:'2026-12-11',t:'6:30pm',f:'Reel',pl:'Product Education',ph:'reveal',ti:'How to wear a sauna hat (there\'s a right way)',
+vis:'Text-on-screen tutorial, 15 to 20 sec. Hat clearly shown throughout. Change-room setting, then sauna.',
+script:[['0 to 2s','Hat held up to camera.','On screen: "You\'re probably wearing your sauna hat wrong"'],['2 to 6s','Pull it on so it covers the tops of the ears and all the hair.','On screen: "1. Low over your ears, hair tucked in"'],['6 to 10s','Hands splash the hat with a little cool water first.','On screen: "2. Dampen it with cool water first"'],['10 to 14s','Sitting on bench, hat on, relaxed.','On screen: "3. Keep it on the whole session"'],['14 to 18s','Hat laid flat on a towel to dry after.','On screen: "4. Lay it flat to dry. Shop yours, link in bio"']],
+cap:'Four small things that make a big difference 🤎\n\nLow over the ears, a splash of cool water, keep it on, and lay it flat to dry after.\n\nSave this for your next session. Shop the Saunara hat via the link in bio.',
+tags:'#Saunara #SaunaTips #SaunaHat #HowTo #SaunaAustralia #Wellness',
+note:'Approved by Mel. Only change: "hang it to air-dry" is now "lay it flat to dry" so it matches the official care instructions.'},
 
-{id:17,d:'2026-12-17',t:'6:30pm',f:'Reel',pl:'Product Education',ph:'sell',ti:'Hat on vs hat off',
+{id:14,d:'2026-12-12',t:'9:00am',f:'Story Set',pl:'Community & Engagement',ph:'reveal',ti:'Launch week: first orders + shop',
+copy:[['Frame 1','"Thank you for an amazing launch week 🤎" Hat on a timber bench.'],['Frame 2','Repost first customer unboxings or orders '+TBC('if any')+'. Otherwise a packaging close-up.'],['Frame 3','This or that: Morning sauna / Evening sauna'],['Frame 4','Link sticker "Shop now" → website.']],
+note:'New. Weekend engagement that keeps the shop link in front of people.'},
+
+{id:15,d:'2026-12-13',t:'8:30am',f:'Carousel',pl:'Brand Story & Identity',ph:'reveal',ti:'It started with a ritual: our story',
+vis:'Warm, personal. If possible a real photo of the founders in or near a sauna (backs to camera is fine). Last slide shows the hat.',
+copy:[['IT STARTED WITH A RITUAL.','And a feeling worth sharing.'],['A SHARED LOVE FOR SAUNA.','For us, sauna is the part of the week where nothing else gets in.'],['THE HAT CAME FIRST.','We came up with the idea earlier this year. We bought our first sauna hats online, as they weren\'t available at the saunas we regularly visited. After experiencing the benefits ourselves, we decided to create our own.'],['SO WE MADE OUR OWN.','In 100% Australian Merino wool, the way we wanted it.'],['THIS IS SAUNARA.','From our rituals to yours, with love. Shop now, link in bio.']],
+cap:'Every brand starts somewhere. Ours started on a sauna bench.\n\nEarlier this year we bought our first sauna hats online, because the saunas we visit didn\'t have them. After feeling the difference ourselves, we decided to make our own.\n\nThank you for the love on launch week. This is only the beginning 🤎',
+tags:'#Saunara #OurStory #SmallBusinessAustralia #SaunaAustralia #SaunaHat',
+rev:1,note:'Revised 4 Dec (Mel): slide 3 uses the founders\' real story. Caption updated to match it.'},
+
+{id:16,d:'2026-12-14',t:'6:30pm',f:'Reel',pl:'Product Education',ph:'sell',ti:'Hat on vs hat off',
 vis:'Split-screen or back-to-back, same sauna, same light. Honest and light-hearted. No temperatures or results claimed.',
-script:[['0 to 3s','Left: no hat, touching hot hair, grimace. Right: hat on, relaxed.','On screen: "Sauna without a hat vs with one"'],['3 to 8s','Left: getting up early, fanning face. Right: still sitting, eyes closed.','On screen: "Calling it after 8 min… vs still going"'],['8 to 12s','After: left touches hair (frizzy). Right: takes hat off, hair looks fine.','On screen: "Hair after"'],['12 to 15s','Hat on the bench.','On screen: "Saunara · link in bio"']],
+script:[['0 to 3s','Left: no hat, touching hot hair, grimace. Right: Saunara hat on, relaxed.','On screen: "Sauna without a hat vs with one"'],['3 to 8s','Left: getting up early, fanning face. Right: still sitting, eyes closed.','On screen: "Calling it after 8 min… vs still going"'],['8 to 12s','After: left touches hair (frizzy). Right: takes hat off, hair looks fine.','On screen: "Hair after"'],['12 to 15s','Hat on the bench.','On screen: "Saunara · Shop now, link in bio"']],
 cap:'We know which side we\'re on 😌\n\nA wool sauna hat helps keep the heat off your head and hair, so the session feels more comfortable.\n\nWhich one are you? Tell us below 👇',
 tags:'#Saunara #SaunaHat #SaunaLife #SaunaAustralia #Relatable',
-note:'New. The most shareable format for this product. Keep it playful, no medical claims.'},
+note:'The most shareable format for this product. Keep it playful, no medical claims.'},
 
-{id:18,d:'2026-12-18',t:'6:30pm',f:'Carousel',pl:'Product Awareness',ph:'sell',ti:'Gift guide: for the sauna lover',
-vis:'Flat-lay style per slide using moodboard props: hibiscus tea, river stones, burgundy towel, greenery.',
-copy:[['FOR THE SAUNA LOVER ON YOUR LIST.','A gift they\'ll actually use every week.'],['FOR THE FRIEND WHO NEVER MISSES A SESSION.','The Saunara hat. Their new non-negotiable.'],['FOR THE ONE WHO\'S JUST GETTING INTO IT.','Pair the hat with a sauna voucher.'],['FOR YOU.','Yes, you\'re allowed.'],['ORDER BY '+TBC('date')+' FOR CHRISTMAS.','Link in bio 🤎']],
-cap:'Still stuck on one name on your list?\n\nIf they love a sauna, a Saunara hat is a gift they\'ll use every single week. Order by '+TBC('date')+' to have it before Christmas.\n\nTag someone who needs this 👇',
+{id:17,d:'2026-12-15',t:'6:30pm',f:'Carousel',pl:'Product Awareness',ph:'sell',ti:'Gift guide: for the sauna lover',
+vis:'Flat-lay per slide with the hat as hero, plus moodboard props: hibiscus tea, river stones, burgundy towel, greenery.',
+copy:[['FOR THE SAUNA LOVER ON YOUR LIST.','A gift they\'ll actually use every week.'],['FOR THE FRIEND WHO NEVER MISSES A SESSION.','The Saunara hat. Their new non-negotiable.'],['FOR THE ONE WHO\'S JUST GETTING INTO IT.','Pair the hat with a sauna voucher.'],['FOR YOU.','Yes, you\'re allowed.'],['ORDER EARLY FOR CHRISTMAS.','Shop now, link in bio 🤎']],
+cap:'Still stuck on one name on your list?\n\nIf they love a sauna, a Saunara hat is a gift they\'ll use every single week. Order early to give it the best chance of arriving for Christmas.\n\nTag someone who needs this 👇',
 tags:'#Saunara #GiftGuide #ChristmasGifts #GiftIdeas #SaunaHat #ShopSmallAustralia',
-note:'New. The AI draft ended on 13 Dec with nothing for Christmas, which is the biggest selling window of the month.'},
+rev:1,note:'Revised 4 Dec (Mel): slide 5 headline "ORDER EARLY FOR CHRISTMAS." No cut-off date anywhere, nothing that makes people feel they are too late (Saunara may offer local delivery).'},
+
+{id:18,d:'2026-12-17',t:'6:30pm',f:'Static Post',pl:'Product Showcase',ph:'sell',ti:'Texture close-up',
+vis:'Macro shot of the felt with a single drop of water or soft steam. Very minimal text, bottom third.',
+copy:[['SOFT ENOUGH TO FORGET IT\'S THERE.','Saunara · 100% Australian Merino wool']],
+cap:'Close up, so you can almost feel it.\n\nShop now, link in bio 🤎',
+tags:'#Saunara #Texture #MerinoWool #SaunaHat',
+note:'Aesthetic product post that keeps the feed looking like the moodboard.'},
 
 {id:19,d:'2026-12-19',t:'9:00am',f:'Story Set',pl:'Community & Engagement',ph:'sell',ti:'This or that + care tip',
-copy:[['Frame 1','This or that: Morning sauna / Evening sauna'],['Frame 2','This or that: Cold plunge after / Lie down after'],['Frame 3','Care tip: "Hand wash cool, reshape, air-dry. Never tumble dry." '+TBC('confirm care')],['Frame 4','Link sticker: "Last week to order for Christmas"']],
-note:'New. Easy weekend engagement plus a quiet sales nudge.'},
+copy:[['Frame 1','This or that: Cold plunge after / Lie down after'],['Frame 2','Quiz: "What\'s the hat made of?" Cotton / Merino wool ✓ / Polyester'],['Frame 3','CARE INSTRUCTIONS: Cold hand wash only. Lay flat to dry. Do not tumble dry. Do not bleach.'],['Frame 4','Link sticker: "Order early for Christmas"']],
+rev:1,note:'Revised 4 Dec (Mel): care instructions now exactly Mel\'s version. Frame 4 changed from "Last week to order" to "Order early for Christmas" so nobody feels they are too late.'},
 
 {id:20,d:'2026-12-20',t:'8:30am',f:'Static Post',pl:'Community & Engagement',ph:'sell',ti:'Show us your ritual',
-copy:[['SHOW US YOUR SUNDAY RITUAL.','Tag @saunara.au in your sauna moments 🤎']],
+copy:[['SHOW US YOUR SUNDAY SAUNA.','Tag @saunara.au in your sauna moments 🤎']],
 cap:'Got your Saunara yet? We\'d love to see it in action.\n\nTag @saunara.au in your stories or posts and we\'ll share our favourites.',
 tags:'#Saunara #SaunaRitual #SundayReset #SaunaAustralia',
-note:'New. Starts the UGC loop early. First customers are the best content source for January.'},
+note:'Starts the UGC loop. First customers are the best content source for January.'},
 
 {id:21,d:'2026-12-21',t:'6:30pm',f:'Reel',pl:'Product Awareness',ph:'sell',ti:'Last-minute gift, sorted',
-vis:'Quick, upbeat cut. Wrapping the Saunara box with a ribbon, gift tag, handing it over.',
-script:[['0 to 2s','Hands with tape and paper, chaotic wrapping.','On screen: "Me, 4 days before Christmas"'],['2 to 6s','Reach for the Saunara box, already looks gift-ready.','On screen: "The gift that\'s already pretty"'],['6 to 10s','Ribbon tied, gift tag "for your next sauna".',''],['10 to 14s','Handing it over, recipient opens and puts it on.','On screen: "Order by '+TBC('date')+' · link in bio"']],
-cap:'Running out of time? We\'ve got you.\n\nThe Saunara hat comes gift-ready. Last orders for Christmas delivery: '+TBC('date')+'.\n\nLink in bio 🎁',
+vis:'Quick, upbeat cut. Wrapping the Saunara box with a ribbon, gift tag, handing it over, hat put on.',
+script:[['0 to 2s','Hands with tape and paper, chaotic wrapping.','On screen: "Me, 4 days before Christmas"'],['2 to 6s','Reach for the Saunara box, already gift-ready.','On screen: "The gift that\'s already pretty"'],['6 to 10s','Ribbon tied, gift tag "for your next sauna".',''],['10 to 14s','Handing it over, recipient opens and puts the hat on.','On screen: "Don\'t leave it too late. Shop now, link in bio."']],
+cap:'Running out of time? We\'ve got you.\n\nThe Saunara hat comes gift-ready. Order early to give your gift the best chance of arriving in time for Christmas.\n\nShop now, link in bio 🎁',
 tags:'#Saunara #LastMinuteGifts #ChristmasGiftIdeas #SaunaHat #ShopSmall',
-note:'New. Needs the real shipping cut-off before scheduling.'},
+rev:1,note:'Revised 4 Dec (Mel): on-screen text at 10 to 14s and caption replaced with Mel\'s versions. No cut-off date.'},
 
 {id:22,d:'2026-12-22',t:'6:30pm',f:'Carousel',pl:'Product Education & Engagement',ph:'sell',ti:'Your questions, answered',
-copy:[['YOUR QUESTIONS, ANSWERED.','Everything you asked us this month.'],['"ISN\'T WOOL TOO HOT?"','Wool insulates. It slows heat getting to your head, so it actually feels cooler.'],['"WHAT SIZE?"',TBC('sizing answer')],['"HOW DO I WASH IT?"',TBC('care answer')],['"CAN I WEAR IT IN A STEAM ROOM?"',TBC('answer')],['STILL CURIOUS?','DM us, we answer every message 🤎']],
+copy:[['YOUR QUESTIONS, ANSWERED.','Everything you asked us this month.'],['"ISN\'T WOOL TOO HOT?"','Wool insulates. It helps slow heat getting to your head, so it feels more comfortable.'],['"WHAT SIZE?"','One size.'],['"HOW DO I WASH IT?"','CARE INSTRUCTIONS: Cold hand wash only. Lay flat to dry. Do not tumble dry. Do not bleach.'],['"CAN I WEAR IT IN A STEAM ROOM?"','Our sauna hats are specifically designed for sauna use. We do not recommend wearing them in steam rooms, as excessive humidity may affect the wool\'s natural insulating properties.'],['STILL CURIOUS?','DM us, we answer every message 🤎 Shop now, link in bio.']],
 cap:'You asked, we answered 🤎\n\nThese came straight from your messages and question boxes. Anything we missed? Ask below.',
 tags:'#Saunara #FAQ #SaunaHat #MerinoWool',
-note:'New. Swap in the real questions from the 10 Dec and 12 Dec question boxes.'},
+rev:1,note:'Revised 4 Dec (Mel): slide 3 one size, slide 4 official care instructions, slide 5 Mel\'s steam room answer.'},
 
 {id:23,d:'2026-12-23',t:'6:30pm',f:'Static Post',pl:'Brand Story & Identity',ph:'sell',ti:'From our rituals to yours',
 vis:'Hat on a timber bench, sprig of greenery, low warm light. Christmas without the clichés.',
 copy:[['FROM OUR RITUALS TO YOURS.','Thank you for the warmest first month. Merry Christmas, from Saunara']],
-cap:'Two weeks ago Saunara was an idea we\'d been carrying around for a long time. Thank you for every order, share and message.\n\nWishing you a slow, warm Christmas. See you in the sauna 🤎\n\nBorn from our rituals, created for your comfort.',
+cap:'A few weeks ago Saunara was an idea we\'d been carrying around for a long time. Thank you for every order, share and message.\n\nWishing you a slow, warm Christmas. See you in the sauna 🤎\n\nBorn from our rituals, created for your comfort.',
 tags:'#Saunara #MerryChristmas #ThankYou #SmallBusinessAustralia',
-note:'Rewritten from the AI "tagline closing" post into a genuine thank-you to close the launch month.'}
+note:'A genuine thank-you to close the launch month.'}
 ];
 
 const FIX=[
 ['Same words in every post: "slow down", "reconnect", "embrace the warmth", tagline 6×','Each post now says one concrete thing; tagline kept for 3 key moments'],
 ['No Reels after 7 Dec, so the hat is never shown being worn','5 Reels: first look, launch, how to wear, hat on vs off, gift'],
-['Monday carousel says "Meet the Saunara Sauna Hat" before Wednesday\'s reveal','Teaser carousel points to Friday; reveal happens on launch day'],
+['Monday carousel says "Meet the Saunara Sauna Hat" before Wednesday\'s reveal','The hat is first shown on launch day, Mon 7 Dec, when the website goes live'],
 ['Slide 4 "Natural insulation" reused a line from the 1 Dec carousel','Slide rewritten around the real question: "isn\'t wool hotter?"'],
 ['No price, size, colour, care or shop link anywhere','Launch carousel, FAQ and story sets cover the buying basics'],
 ['Draft stops at 13 Dec; nothing for Christmas','Gift guide, last-minute Reel, order cut-off and a Christmas thank-you'],
@@ -467,7 +484,7 @@ const FIX=[
 ['Hair and scalp benefits written as "protect from damage"','Softened to "helps", no claims we can\'t back up'],
 ['Hashtags only generic wellness','Added Australian and shop-small tags (#SaunaAustralia, #ShopSmallAustralia)']
 ];
-const NEED=['Confirmed launch date (calendar assumes Fri 11 Dec)','Price, sizes and colour names','Shop link and Christmas shipping cut-off','Care instructions','One real detail from the founders\' first sauna-hat story','Who can appear on camera (founders / model) for the Reels','Shoot date for Reels 8, 10, 14, 17, 21'];
+const NEED=['Confirm website go-live time on Mon 7 Dec','Who can appear on camera (founders / model) for the Reels','Shoot date for the Reels on 9, 11, 14 and 21 Dec'];
 const IDEAS=[
 ['Reel','Product','Felt ASMR','Close-mic sound of hands brushing the felt, folding it, setting it on timber.'],
 ['Reel','Product','What\'s in my sauna bag','Towel, water bottle, hibiscus tea, Saunara hat. Last item out gets the slow-mo.'],
@@ -484,7 +501,7 @@ const IDEAS=[
 ];
 const CHK=[
 ['c1','Review the existing Saunara content calendar.','Sheet + 2 Weeks Content doc + PDF reviewed'],
-['c2','Revise the calendar according to the launch plan.','Tease → Reveal (launch Fri 11 Dec) → Sell & gift'],
+['c2','Revise the calendar according to the launch plan.','Launch & product (reveal Mon 7 Dec) → Sell & gift'],
 ['c3','Review the AI-generated content direction for 7 to 23 December.','See Direction & review'],
 ['c4','Identify content ideas that need improvement.','9 issues listed with fixes'],
 ['c5','Add more natural and engaging product-focused ideas.','5 new Reels + 12 extra ideas'],
@@ -496,57 +513,89 @@ const fmtD=d=>new Date(d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short
 const TODAY=new Date();const tk=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0')+'-'+String(TODAY.getDate()).padStart(2,'0');
 let filt='all';
 
-function stTag(p){if(p.lock)return '<span class="st">Scheduled</span>';const f=STATE.fb[p.id];if(f&&f.s==='a')return '<span class="st ok">Approved</span>';if(f&&f.s==='c')return '<span class="st ch">Changes</span>';return '<span class="st">For review</span>'}
-function tagHTML(p,big){const dim=filt!=='all'&&p.ph!==filt?' dim':'';return `<button class="tag${dim}" style="--c:${PH[p.ph].c}" data-id="${p.id}">${stTag(p)}<small>${big?fmtD(p.d)+' · ':''}${esc(p.t)} · ${esc(p.f)}</small>${esc(cur(p).ti)}</button>`}
+function stTag(p){if(p.lock)return '<span class="st">Scheduled</span>';const f=STATE.fb[p.id];if(f&&f.s==='a')return '<span class="st ok">Approved</span>';if(f&&f.s==='c')return '<span class="st ch">Changes</span>';if(STATE.add[p.id])return '<span class="st">New</span>';if(p.rev)return '<span class="st rv">Revised</span>';return '<span class="st">For review</span>'}
+function tagHTML(p,big){const dim=filt!=='all'&&p.ph!==filt?' dim':'';return `<button class="tag${dim}" style="--c:${PH[p.ph].c}" data-id="${p.id}">${stTag(p)}<small>${big?fmtD(p.d)+' · ':''}${esc(p.t)} · ${esc(p.f)}</small>${esc(p.ti)}</button>`}
 
 function renderCal(){
-  const start=new Date('2026-11-30T00:00:00');let h='';
+  const ALL=posts();const ds=ALL.map(p=>p.d).filter(Boolean).sort();
+  const first=new Date((ds[0]<'2026-12-07'?ds[0]:'2026-12-07')+'T00:00:00'),last=new Date((ds[ds.length-1]>'2026-12-27'?ds[ds.length-1]:'2026-12-27')+'T00:00:00');
+  const start=new Date(first);start.setDate(start.getDate()-((start.getDay()+6)%7));
+  const end=new Date(last);end.setDate(end.getDate()+(6-((end.getDay()+6)%7)));
+  const ndays=Math.round((end-start)/864e5)+1;let h='';
   for(const w of['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])h+=`<div class="h">${w}</div>`;
-  for(let i=0;i<28;i++){const dt=new Date(start);dt.setDate(start.getDate()+i);
-    const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
-    const ps=P.filter(p=>p.d===k);
-    h+=`<div class="day${k<tk?' past':''}${k===tk?' today':''}"><div class="n"><b>${dt.getDate()}${dt.getDate()===30?' Nov':dt.getDate()===1?' Dec':''}</b>${k==='2026-12-11'?'<span style="color:var(--bur)">Launch</span>':k==='2026-12-25'?'<span>Christmas</span>':''}</div>${ps.map(p=>tagHTML(p)).join('')}</div>`}
-  document.getElementById('cal').innerHTML=h;
-  document.getElementById('list').innerHTML=P.filter(p=>filt==='all'||p.ph===filt).map(p=>tagHTML(p,1)).join('');
-  const rev=P.filter(p=>!p.lock),ok=rev.filter(p=>STATE.fb[p.id]&&STATE.fb[p.id].s==='a').length;
-  document.getElementById('stats').innerHTML=`<div class="stat"><b>${P.filter(p=>p.lock).length}</b><span>scheduled</span></div><div class="stat"><b>${rev.length}</b><span>revised posts</span></div><div class="stat"><b>${ok}/${rev.length}</b><span>approved</span></div>`;
+  for(let i=0;i<ndays;i++){const dt=new Date(start);dt.setDate(start.getDate()+i);
+    const k=isoD(dt);
+    const ps=ALL.filter(p=>p.d===k);
+    h+=`<div class="day${k<tk?' past':''}${k===tk?' today':''}"><div class="n"><b>${dt.getDate()}${i===0||dt.getDate()===1?' '+dt.toLocaleDateString('en-AU',{month:'short'}):''}</b>${k==='2026-12-07'?'<span style="color:var(--bur)">Launch</span>':k==='2026-12-25'?'<span>Christmas</span>':''}</div>${ps.map(p=>tagHTML(p)).join('')}</div>`}
+  document.getElementById('cal').innerHTML=h;renderDetails();
+  document.getElementById('list').innerHTML=ALL.filter(p=>filt==='all'||p.ph===filt).map(p=>tagHTML(p,1)).join('');
+  const rev=ALL.filter(p=>!p.lock),ok=rev.filter(p=>STATE.fb[p.id]&&STATE.fb[p.id].s==='a').length;
+  document.getElementById('stats').innerHTML=`<div class="stat"><b>${rev.length}</b><span>posts</span></div><div class="stat"><b>${ok}/${rev.length}</b><span>approved</span></div>`;
+}
+function renderDetails(){
+  const el=document.getElementById('details');if(!el)return;
+  el.innerHTML=posts().filter(p=>filt==='all'||p.ph===filt).map(p=>{
+    let left='',right='';
+    if(p.vis)left+=`<div class="blk"><h3>Visual direction</h3><p>${rich(p.vis)}</p></div>`;
+    if(p.f==='Reel'&&p.script&&p.script.length)left+=`<div class="blk"><h3>Reel script</h3>${p.script.map(s=>`<div class="shot"><span class="t">${rich(s[0])}</span><div>${rich(s[1])}${s[2]?`<br><i>${rich(s[2])}</i>`:''}</div></div>`).join('')}</div>`;
+    left+=blkCopy(p);
+    if(p.cap)right+=`<div class="blk"><h3>Caption</h3><div class="cap" id="cap-${p.id}">${rich(p.cap)}${p.tags?'\n\n'+esc(p.tags):''}</div></div>`;
+    else if(p.f!=='Story Set')right+=`<div class="blk"><h3>Caption</h3><p style="color:var(--soft)">${p.lock?'Already scheduled. Caption is in the scheduler.':'No caption yet.'}</p></div>`;
+    right+=`<div class="note${p.lock?' lock':''}">${esc(p.note)}</div>`;
+    return `<article class="pd" style="--c:${PH[p.ph].c}"><div class="meta"><span>${fmtD(p.d)}</span><span>${esc(p.t)} Sydney</span><span>${esc(p.f)}</span><span>${esc(p.pl)}</span>${stTag(p)}</div><h3 class="pt">${rich(p.ti)}</h3><div class="cols"><div>${left}</div><div>${right}</div></div><div class="acts">${p.cap?`<button class="copy" data-capid="${p.id}">Copy caption</button>`:''}<button class="ghost" data-open="${p.id}">Open · feedback</button><button class="ghost" data-act="edit" data-id="${p.id}">✎ Edit</button></div></article>`}).join('')||'<p style="color:var(--soft)">No posts in this view.</p>';
 }
 function renderLegend(){
-  document.getElementById('legend').innerHTML=Object.entries(PH).map(([k,v])=>`<span><i class="dot" style="background:${v.c}"></i>${v.n}</span>`).join('')+
-  `<div class="filters">${[['all','All'],['tease','Tease'],['reveal','Reveal'],['sell','Sell & gift']].map(([k,n])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${n}</button>`).join('')}</div>`;
+  document.getElementById('legend').innerHTML=Object.entries(PH).filter(([k])=>k!=='tease').map(([k,v])=>`<span><i class="dot" style="background:${v.c}"></i>${v.n}</span>`).join('')+
+  `<div class="filters">${[['all','All'],['reveal','Launch & product'],['sell','Sell & gift']].map(([k,n])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${n}</button>`).join('')}<button class="chip addp" data-act="newpost">+ Add post</button>${Object.keys(STATE.del).length?`<button class="chip" data-act="restore">Restore deleted (${Object.keys(STATE.del).length})</button>`:''}</div>`;
 }
 const toTxt=s=>String(s??'').replace(/<span class="tbc">([^<]*)<\/span>/g,'[TBC $1]');
 const rich=s=>esc(toTxt(s)).replace(/\[TBC ?([^\]]*)\]/g,'<span class="tbc">TBC $1</span>');
 function cur(p){const e=STATE.ed[p.id];return e?Object.assign({},p,e):p}
+const FORMATS=['Reel','Carousel','Static Post','Story Set'];
+const PILLARS=['Brand Awareness & Teaser','Wellness Education','Product & Material Education','Product Education','Product Education & Engagement','Product Showcase & Launch','Product Showcase','Product Awareness','Product Teaser','Brand Story & Identity','Community & Engagement'];
+const tmin=t=>{const m=String(t||'').trim().toLowerCase().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?$/);if(!m)return 9999;let hr=+m[1];if(m[3]){hr=hr%12;if(m[3]==='pm')hr+=12}return hr*60+(+m[2]||0)};
+function posts(){return P.filter(p=>!STATE.del[p.id]).concat(Object.values(STATE.add).filter(p=>!STATE.del[p.id])).map(cur).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:tmin(a.t)-tmin(b.t))}
+function baseP(id){return P.find(x=>String(x.id)===String(id))||STATE.add[id]||null}
+function getP(id){const b=baseP(id);return b?cur(b):null}
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function blkCopy(p){
   if(!p.copy||!p.copy.length)return '';
   if(typeof p.copy[0]==='string')return `<div class="blk"><h3>On-image copy</h3>${p.copy.map(c=>`<p>${rich(c)}</p>`).join('')}</div>`;
   const st=p.f==='Story Set';
-  return `<div class="blk"><h3>${p.f==='Carousel'?'Slides':st?'Frames':'On-image copy'}</h3><div class="slides">${p.copy.map((c,i)=>`<div class="slide"><small style="color:var(--soft)">${st?rich(c[0]):p.f==='Carousel'?'Slide '+(i+1):''}</small>${st?`<div>${rich(c[1])}</div>`:`<b>${rich(c[0])}</b><div>${rich(c[1])}</div>`}</div>`).join('')}</div></div>`;
+  return `<div class="blk"><h3>${p.f==='Carousel'?'Slides':st?'Frames':'On-image copy'}</h3><div class="slides">${p.copy.map((c,i)=>(Array.isArray(c)?`<div class="slide"><small style="color:var(--soft)">${st?rich(c[0]):p.f==='Carousel'?'Slide '+(i+1):''}</small>${st?`<div>${rich(c[1])}</div>`:`<b>${rich(c[0])}</b><div>${rich(c[1])}</div>`}</div>`:`<div class="slide"><div>${rich(c)}</div></div>`)).join('')}</div></div>`;
 }
 const ta=(id,v,r)=>`<textarea id="${id}" rows="${r||3}">${esc(toTxt(v))}</textarea>`;
 function shotRow(s){s=s||['','',''];return `<div class="erow" data-row="shot"><input type="text" value="${esc(toTxt(s[0]))}" placeholder="0 to 3s" aria-label="Time"><div class="stack2"><textarea rows="2" placeholder="What we see" aria-label="Action">${esc(toTxt(s[1]))}</textarea><textarea rows="2" placeholder="On screen / VO" aria-label="On screen or voiceover">${esc(toTxt(s[2]))}</textarea></div><button class="del" data-act="del" aria-label="Remove">✕</button></div>`}
 function slideRow(c,st){c=c||['',''];return `<div class="erow" data-row="slide" style="grid-template-columns:minmax(0,1fr) 44px"><div class="stack2"><input type="text" value="${esc(toTxt(c[0]))}" placeholder="${st?'Frame label':'Headline'}" aria-label="Headline"><textarea rows="2" placeholder="${st?'What happens in this frame':'Supporting line'}" aria-label="Text">${esc(toTxt(c[1]))}</textarea></div><button class="del" data-act="del" aria-label="Remove">✕</button></div>`}
 let editing=false;
 function openPost(id,edit){
-  const p0=P.find(x=>x.id===+id);if(!p0)return;const p=cur(p0);editing=!!edit;
+  const p=getP(id);if(!p)return;editing=!!edit;
   document.getElementById('shTitle').textContent=edit?'Edit post':p.ti;
   const f=STATE.fb[p.id]||{},ed=STATE.ed[p.id];
   let h=`<div class="meta"><span>${fmtD(p.d)}</span><span>${esc(p.t)} Sydney</span><span>${esc(p.f)}</span><span>${esc(p.pl)}</span><span style="background:${PH[p.ph].c};color:#fff">${PH[p.ph].n}</span>${ed?'<span class="edited">Edited</span>':''}</div>`;
   if(edit){
-    const st=p.f==='Story Set',strCopy=p.copy&&typeof p.copy[0]==='string';
+    const st=p.f==='Story Set';
+    const cp=(p.copy||[]).map(c=>Array.isArray(c)?c:[c,'']);
+    const opt=(list,v)=>list.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')+(v&&!list.includes(v)?`<option selected>${esc(v)}</option>`:'');
+    h+=`<div class="blk"><h3>Schedule &amp; type</h3><div class="egrid">
+      <label>Date<input type="date" id="e-d" value="${esc(p.d)}"></label>
+      <label>Time (Sydney)<input type="text" id="e-t" value="${esc(p.t)}" placeholder="6:30pm"></label>
+      <label>Format<select id="e-f">${opt(FORMATS,p.f)}</select></label>
+      <label>Phase<select id="e-ph"><option value="reveal"${p.ph==='reveal'?' selected':''}>Launch &amp; product</option><option value="sell"${p.ph==='sell'?' selected':''}>Sell &amp; gift</option></select></label>
+      <label class="wide">Pillar<input type="text" id="e-pl" list="pillars" value="${esc(p.pl||'')}"><datalist id="pillars">${PILLARS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+    </div></div>`;
     h+=`<div class="blk"><h3>Title</h3><input type="text" id="e-ti" value="${esc(toTxt(p.ti))}"></div>`;
     h+=`<div class="blk"><h3>Visual direction</h3>${ta('e-vis',p.vis,3)}</div>`;
-    if(p.f==='Reel')h+=`<div class="blk"><h3>Reel script</h3><div id="e-script">${(p.script||[]).map(shotRow).join('')}</div><button class="add" data-act="addshot">+ Add shot</button></div>`;
-    if(strCopy)h+=`<div class="blk"><h3>On-image copy (one line per row)</h3>${ta('e-copytxt',p.copy.join('\n'),4)}</div>`;
-    else h+=`<div class="blk"><h3>${p.f==='Carousel'?'Slides':st?'Frames':'On-image copy'}</h3><div id="e-copy" data-st="${st?1:''}">${(p.copy||[]).map(c=>slideRow(c,st)).join('')}</div><button class="add" data-act="addslide">+ Add ${p.f==='Carousel'?'slide':st?'frame':'line'}</button></div>`;
+    h+=`<div class="blk"><h3>Reel script <small style="font-weight:400;color:var(--soft)">(shown when the format is Reel)</small></h3><div id="e-script">${(p.script||[]).map(shotRow).join('')}</div><button class="add" data-act="addshot">+ Add shot</button></div>`;
+    h+=`<div class="blk"><h3>Slides / frames / on-image copy</h3><div id="e-copy" data-st="${st?1:''}">${cp.map(c=>slideRow(c,st)).join('')}</div><button class="add" data-act="addslide">+ Add slide or line</button></div>`;
     h+=`<div class="blk"><h3>Caption</h3>${ta('e-cap',p.cap,8)}</div><div class="blk"><h3>Hashtags</h3><input type="text" id="e-tags" value="${esc(p.tags||'')}"></div>`;
-    h+=`<p style="font-size:13px;color:var(--soft)">Write [TBC price] to flag something still to confirm.</p><button class="save" data-act="saveedit" data-id="${p.id}">Save changes</button><button class="ghost" data-act="cancel" data-id="${p.id}">Cancel</button>${ed?`<button class="ghost" data-act="reset" data-id="${p.id}">Reset to original</button>`:''}<span class="msg" id="edMsg"></span>`;
+    h+=`<div class="blk"><h3>Note</h3>${ta('e-note',p.note,3)}</div>`;
+    h+=`<p style="font-size:13px;color:var(--soft)">Write [TBC price] to flag something still to confirm.</p><button class="save" data-act="saveedit" data-id="${p.id}">Save changes</button><button class="ghost" data-act="cancel" data-id="${p.id}">Cancel</button>${ed&&!STATE.add[p.id]?`<button class="ghost" data-act="reset" data-id="${p.id}">Reset to original</button>`:''}<button class="ghost" data-act="dup" data-id="${p.id}">Duplicate</button><button class="ghost danger" data-act="delpost" data-id="${p.id}">Delete post</button><span class="msg" id="edMsg"></span>`;
   }else{
     h+=`<div class="edbar"><button class="ghost" style="margin:0" data-act="edit" data-id="${p.id}">✎ Edit script &amp; copy</button>${ed?`<span class="msg">Last edited ${new Date(ed.at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span>`:''}</div>`;
     h+=`<div class="note${p.lock?' lock':''}">${esc(p.note)}</div>`;
     if(p.vis)h+=`<div class="blk"><h3>Visual direction</h3><p>${rich(p.vis)}</p></div>`;
-    if(p.script&&p.script.length)h+=`<div class="blk"><h3>Reel script</h3>${p.script.map(s=>`<div class="shot"><span class="t">${rich(s[0])}</span><div>${rich(s[1])}${s[2]?`<br><i>${rich(s[2])}</i>`:''}</div></div>`).join('')}</div>`;
+    if(p.f==='Reel'&&p.script&&p.script.length)h+=`<div class="blk"><h3>Reel script</h3>${p.script.map(s=>`<div class="shot"><span class="t">${rich(s[0])}</span><div>${rich(s[1])}${s[2]?`<br><i>${rich(s[2])}</i>`:''}</div></div>`).join('')}</div>`;
     h+=blkCopy(p);
     if(p.cap)h+=`<div class="blk"><h3>Caption <button class="copy" data-copy="cap">Copy caption</button></h3><div class="cap" id="capTxt">${rich(p.cap)}${p.tags?'\n\n'+esc(p.tags):''}</div></div>`;
     if(!p.lock)h+=`<div class="fb"><h3 class="serif" style="font-size:22px">Feedback</h3><div class="btns"><button class="pick a" data-s="a" aria-pressed="${f.s==='a'}">Approve</button><button class="pick c" data-s="c" aria-pressed="${f.s==='c'}">Needs changes</button></div><textarea id="fbTxt" rows="3" placeholder="Comment for this post"></textarea><button class="save" id="fbSave" data-id="${p.id}">Save feedback</button><span class="msg" id="fbMsg"></span></div>`;
@@ -557,18 +606,18 @@ function openPost(id,edit){
   sh.dataset.id=p.id;if(!edit)document.getElementById('shClose').focus();else document.getElementById('e-ti').focus();
 }
 function collectEdit(id){
-  const p=P.find(x=>x.id===+id),v=x=>document.getElementById(x);
-  const e={ti:v('e-ti').value.trim()||p.ti,vis:v('e-vis').value.trim(),cap:v('e-cap').value,tags:v('e-tags').value.trim(),at:new Date().toISOString()};
-  if(v('e-script'))e.script=[...v('e-script').querySelectorAll('.erow')].map(r=>{const i=r.querySelectorAll('input,textarea');return[i[0].value.trim(),i[1].value.trim(),i[2].value.trim()]}).filter(s=>s.join(''));
-  if(v('e-copytxt'))e.copy=v('e-copytxt').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(v('e-copy'))e.copy=[...v('e-copy').querySelectorAll('.erow')].map(r=>{const i=r.querySelectorAll('input,textarea');return[i[0].value.trim(),i[1].value.trim()]}).filter(s=>s.join(''));
+  const p=getP(id),v=x=>document.getElementById(x);
+  const e={ti:v('e-ti').value.trim()||p.ti,vis:v('e-vis').value.trim(),cap:v('e-cap').value,tags:v('e-tags').value.trim(),note:v('e-note').value.trim(),
+    d:v('e-d').value||p.d,t:v('e-t').value.trim(),f:v('e-f').value,ph:v('e-ph').value,pl:v('e-pl').value.trim(),at:new Date().toISOString()};
+  e.script=[...v('e-script').querySelectorAll('.erow')].map(r=>{const i=r.querySelectorAll('input,textarea');return[i[0].value.trim(),i[1].value.trim(),i[2].value.trim()]}).filter(s=>s.join(''));
+  e.copy=[...v('e-copy').querySelectorAll('.erow')].map(r=>{const i=r.querySelectorAll('input,textarea');return[i[0].value.trim(),i[1].value.trim()]}).filter(s=>s.join(''));
   return e;
 }
 function closePost(){const sh=document.getElementById('sheet');sh.classList.remove('open');sh.setAttribute('aria-hidden','true');document.getElementById('scrim').classList.remove('open')}
 
 let artifactNS=null,pend=null;
 function persist(){
-  try{localStorage.setItem('sf-saunara',JSON.stringify(STATE))}catch(e){}
+  try{localStorage.setItem('sf-saunara-v2',JSON.stringify(STATE))}catch(e){}
   if(!artifactNS)return Promise.resolve('local');
   clearTimeout(pend);
   return new Promise(res=>{pend=setTimeout(async()=>{
@@ -581,8 +630,8 @@ function persist(){
 function renderDirection(){
   document.getElementById('fixes').innerHTML=FIX.map(f=>`<div class="fix"><div class="was">${esc(f[0])}</div><div>${esc(f[1])}</div></div>`).join('');
   document.getElementById('need').innerHTML=NEED.map(n=>`<li>${esc(n)}</li>`).join('');
-  const rev=P.filter(p=>!p.lock),cnt={};rev.forEach(p=>cnt[p.f]=(cnt[p.f]||0)+1);
-  const mx=Math.max(...Object.values(cnt));
+  const rev=posts().filter(p=>!p.lock),cnt={};rev.forEach(p=>cnt[p.f]=(cnt[p.f]||0)+1);
+  const mx=Math.max(1,...Object.values(cnt));
   document.getElementById('mix').innerHTML=Object.entries(cnt).map(([k,v])=>`<div class="bar"><span>${esc(k)} · ${v}</span><i style="width:${v/mx*100}%"></i></div>`).join('');
   document.getElementById('ideaGrid').innerHTML=IDEAS.map(i=>`<div class="idea"><small>${esc(i[0])} · ${esc(i[1])}</small><b>${esc(i[2])}</b>${esc(i[3])}</div>`).join('');
 }
@@ -590,17 +639,21 @@ function renderChk(){
   document.getElementById('chkList').innerHTML=CHK.map(c=>`<label class="chk"><input type="checkbox" data-c="${c[0]}" ${STATE.chk[c[0]]!==false?'checked':''}><div>${esc(c[1])}<small>${esc(c[2])}</small></div></label>`).join('');
 }
 function fbText(){
-  const rows=P.filter(p=>STATE.fb[p.id]||STATE.ed[p.id]);
-  if(!rows.length)return 'Hi Yesi, I have checked the Saunara calendar and have no feedback yet.';
+  const mine=x=>x&&x.at&&x.at>'2026-12-04T07:00:00Z';
+  const rows=posts().filter(p=>mine(STATE.fb[p.id])||STATE.ed[p.id]||STATE.add[p.id]);const dels=P.filter(p=>STATE.del[p.id]);
+  if(!rows.length&&!dels.length)return 'Hi Yesi, I have checked the Saunara calendar and have no new feedback.';
   let s='Hi Yesi, my feedback on the Saunara December calendar:\n\n';
-  rows.forEach(p=>{const f=STATE.fb[p.id]||{},e=STATE.ed[p.id];s+=`• ${fmtD(p.d)} · ${p.f} · ${cur(p).ti}: ${f.s==='a'?'Approved':f.s==='c'?'Needs changes':'No status'}${f.m?'. '+f.m:''}${e?' (I edited the copy/script)':''}\n`;
-    if(e){if(e.ti&&e.ti!==p.ti)s+=`   Title: ${e.ti}\n`;if(e.cap!==undefined&&e.cap!==p.cap)s+=`   Caption: ${e.cap}\n`;if(e.script)s+='   Script:\n'+e.script.map(x=>'   '+x.filter(Boolean).join(' | ')).join('\n')+'\n';if(e.copy)s+='   Copy:\n'+e.copy.map(x=>'   '+(Array.isArray(x)?x.filter(Boolean).join(': '):x)).join('\n')+'\n';}});
+  rows.forEach(p=>{const b=P.find(x=>String(x.id)===String(p.id)),f=mine(STATE.fb[p.id])?STATE.fb[p.id]:{},e=STATE.ed[p.id]||(STATE.add[p.id]?p:null);
+    s+=`• ${STATE.add[p.id]?'NEW POST · ':''}${fmtD(p.d)} ${p.t} · ${p.f} · ${p.ti}: ${f.s==='a'?'Approved':f.s==='c'?'Needs changes':'No status'}${f.m?'. '+f.m:''}\n`;
+    if(e&&b){const ch=[];if(p.d!==b.d)ch.push('date '+fmtD(b.d)+' → '+fmtD(p.d));if(p.t!==b.t)ch.push('time '+b.t+' → '+p.t);if(p.f!==b.f)ch.push('format '+b.f+' → '+p.f);if(p.pl!==b.pl)ch.push('pillar → '+p.pl);if(ch.length)s+='   Changed: '+ch.join(', ')+'\n';}
+    if(e){if(e.cap!==undefined&&(!b||e.cap!==b.cap))s+=`   Caption: ${e.cap}\n`;if(p.f==='Reel'&&e.script&&e.script.length)s+='   Script:\n'+e.script.map(x=>'   '+x.filter(Boolean).join(' | ')).join('\n')+'\n';if(e.copy&&e.copy.length)s+='   Copy:\n'+e.copy.map(x=>'   '+(Array.isArray(x)?x.filter(Boolean).join(': '):x)).join('\n')+'\n';}});
+  dels.forEach(p=>{s+=`• DELETED: ${fmtD(p.d)} · ${p.f} · ${cur(p).ti}\n`});
   return s;
 }
 function summary(){
-  let s='Hi Mel! Revised Saunara calendar (Instagram) is ready.\n\nPre-launch 30 Nov to 7 Dec: scheduled, no changes.\nLaunch day set to Fri 11 Dec.\n\n8 to 23 Dec:\n';
-  P.filter(p=>!p.lock).forEach(p=>{const f=STATE.fb[p.id];s+=`• ${fmtD(p.d)} ${p.t} · ${p.f} · ${cur(p).ti}${f&&f.s?(f.s==='a'?' [approved]':' [changes]'):''}${f&&f.m?' · Note: '+f.m:''}\n`});
-  s+='\nMain changes vs the AI draft: 5 Reels showing the hat worn, launch-day product info + shop CTA, Christmas gifting from 18 Dec, less repetition of "ritual/slow down", softer benefit claims.\n\nStill need: '+NEED.join('; ')+'.';
+  let s='Hi Mel! Revised Saunara calendar (Instagram) is ready.\n\nLaunch day: Mon 7 Dec (website live). Week 2 is product-focused, hat shown and Shop Now on every post.\n\n7 to 23 Dec:\n';
+  posts().filter(p=>!p.lock).forEach(p=>{const f=STATE.fb[p.id];s+=`• ${fmtD(p.d)} ${p.t} · ${p.f} · ${p.ti}${f&&f.s?(f.s==='a'?' [approved]':' [changes]'):''}${f&&f.m?' · Note: '+f.m:''}\n`});
+  s+='\nMain changes vs the AI draft: 5 Reels showing the hat worn, reveal on website launch day + Shop Now CTA, Christmas gifting from 15 Dec, less repetition of "ritual/slow down", softer benefit claims.\n\nStill need: '+NEED.join('; ')+'.';
   return s;
 }
 
@@ -613,6 +666,7 @@ function route(){
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,[data-f]');if(!t)return;
   if(t.classList.contains('tag')){openPost(t.dataset.id);return}
+  if(t.dataset.open){openPost(t.dataset.open);return}
   if(t.dataset.f){filt=t.dataset.f;renderLegend();renderCal();return}
   if(t.id==='shClose'){closePost();return}
   if(t.classList.contains('pick')){t.parentElement.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',b===t&&b.getAttribute('aria-pressed')!=='true'?'true':'false'));return}
@@ -622,14 +676,27 @@ document.addEventListener('click',async e=>{
   if(act==='addshot'){document.getElementById('e-script').insertAdjacentHTML('beforeend',shotRow());return}
   if(act==='addslide'){const b=document.getElementById('e-copy');b.insertAdjacentHTML('beforeend',slideRow(null,!!b.dataset.st));return}
   if(act==='del'){t.closest('.erow').remove();return}
+  if(act==='newpost'){const ds=posts().map(p=>p.d).sort();const id='n'+Date.now();
+    STATE.add[id]={id,d:ds[ds.length-1]||'2026-12-23',t:'6:30pm',f:'Carousel',pl:'Product Education',ph:'sell',ti:'New post',vis:'',copy:[['','']],script:[],cap:'',tags:'#Saunara #SaunaHat',note:'New post added by Yesi.',at:new Date().toISOString()};
+    renderLegend();renderCal();renderDirection();openPost(id,true);persist();return}
+  if(act==='dup'){const src=getP(t.dataset.id);const id='n'+Date.now();
+    STATE.add[id]=Object.assign(JSON.parse(JSON.stringify(src)),{id,ti:src.ti+' (copy)',lock:0,rev:0,note:'Copy of "'+src.ti+'".',at:new Date().toISOString()});
+    renderCal();renderDirection();openPost(id,true);persist();return}
+  if(act==='delpost'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again to delete';return}
+    const id=t.dataset.id;if(STATE.add[id])delete STATE.add[id];else STATE.del[id]={at:new Date().toISOString()};
+    closePost();renderLegend();renderCal();renderDirection();persist();return}
+  if(act==='restore'){for(const id in STATE.del)delete STATE.del[id];try{const loc=JSON.parse(localStorage.getItem('sf-saunara-v2')||'{}');loc.del={};localStorage.setItem('sf-saunara-v2',JSON.stringify(loc))}catch(e){}
+    renderLegend();renderCal();renderDirection();persist();return}
   if(act==='saveedit'||act==='reset'){const id=t.dataset.id;
-    if(act==='reset')delete STATE.ed[id];else STATE.ed[id]=collectEdit(id);
+    if(act==='reset')delete STATE.ed[id];else if(STATE.add[id])Object.assign(STATE.add[id],collectEdit(id));else STATE.ed[id]=collectEdit(id);
+    renderLegend();renderDirection();
     document.getElementById('edMsg').textContent='Saving…';renderCal();const r=await persist();
-    openPost(id);const m=document.createElement('span');m.className='msg';m.textContent=r==='shared'?(act==='reset'?'Reset. ':'')+'Saved for everyone with edit access':(act==='reset'?'Reset. ':'')+'Saved on this device';document.querySelector('.edbar').appendChild(m);return}
+    openPost(id);const m=document.createElement('span');m.className='msg';m.textContent=r==='shared'?(act==='reset'?'Reset. ':'')+'Saved for everyone with edit access':(act==='reset'?'Reset. ':'')+'Saved on this device';const eb=document.querySelector('.edbar');if(eb)eb.appendChild(m);return}
   if(t.id==='fbSave'){const id=t.dataset.id;const sel=document.querySelector('.pick[aria-pressed=true]');
     STATE.fb[id]={s:sel?sel.dataset.s:'',m:document.getElementById('fbTxt').value.trim(),at:new Date().toISOString()};
     const msg=document.getElementById('fbMsg');msg.textContent='Saving…';renderCal();
     const r=await persist();msg.textContent=r==='shared'?'Saved for everyone with edit access':'Saved on this device';return}
+  if(t.dataset.capid){try{await navigator.clipboard.writeText(document.getElementById('cap-'+t.dataset.capid).textContent);t.textContent='Copied'}catch(err){t.textContent='Select & copy'}return}
   if(t.dataset.copy==='cap'){try{await navigator.clipboard.writeText(document.getElementById('capTxt').textContent);t.textContent='Copied'}catch(err){t.textContent='Select & copy'}return}
   if(t.id==='sendFb'){const txt=fbText();document.getElementById('fbOut').value=txt;document.getElementById('waLink').href='https://wa.me/?text='+encodeURIComponent(txt);document.getElementById('fbDlg').classList.add('open');return}
   if(t.id==='fbClose'){document.getElementById('fbDlg').classList.remove('open');return}
