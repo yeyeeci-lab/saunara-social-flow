@@ -133,6 +133,7 @@ textarea,input[type=text]{width:100%;font:16px/1.45 Jost,sans-serif;border:1px s
 .idea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .idea b{font-family:"Cormorant Garamond",serif;font-size:20px;display:block;line-height:1.15;margin:4px 0}
 .idea small{color:var(--soft)}
+.trk{padding:14px 18px;margin-bottom:16px}.trk summary{cursor:pointer;font-size:15px;min-height:28px}.trkl{margin:10px 0 6px;padding-left:4px;list-style:none}.trkl li{margin:6px 0;font-size:15px}.trkn{margin:6px 0 0;font-size:14px;color:var(--soft)}
 .tbc{background:light-dark(#F7E3E1,#3B151D);color:var(--bur);border-radius:4px;padding:0 4px;font-size:.9em}
 footer{font-size:13px;color:var(--soft);margin-top:30px}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--burbg);color:#F4EBDD;border-radius:16px;padding:clamp(22px,4vw,40px);margin-bottom:18px}
@@ -169,6 +170,18 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
 
 <main>
 <section class="view" id="v-calendar">
+  <details class="card trk" open><summary><b>Mel's feedback (4 Dec)</b> · 7 of 7 revisions done · 9 posts approved</summary>
+  <ul class="trkl">
+    <li>✔ <b>7 Dec carousel:</b> one size, dark green or red wine, $69, shipping removed, "Link in bio to find out."</li>
+    <li>✔ <b>8 Dec:</b> story frame 3 colour poll (dark green / red wine), carousel slide 1 "It's more than just a trend.", slide 2 Mel's copy</li>
+    <li>✔ <b>13 Dec carousel:</b> slide 3 founders' story (caption updated to match)</li>
+    <li>✔ <b>15 Dec carousel:</b> slide 5 "ORDER EARLY FOR CHRISTMAS.", no cut-off date</li>
+    <li>✔ <b>19 Dec care guide:</b> Mel's care instructions, nothing contradicting them</li>
+    <li>✔ <b>21 Dec Reel:</b> 10 to 14s on-screen text and caption replaced</li>
+    <li>✔ <b>22 Dec FAQ:</b> one size, care instructions, steam room answer</li>
+  </ul>
+  <p class="trkn">Approved, unchanged: 7 Dec Reel, 9, 10, 11, 12, 14, 17, 20 and 23 Dec. The 11 Dec Reel only had "hang to dry" changed to "lay flat to dry" so it matches the care instructions.</p>
+</details>
   <div class="legend" id="legend"></div>
   <div class="cal" id="cal"></div>
   <div class="list" id="list"></div>
@@ -442,9 +455,12 @@ cap:'Close up, so you can almost feel it.\n\nShop now, link in bio 🤎',
 tags:'#Saunara #Texture #MerinoWool #SaunaHat',
 note:'Aesthetic product post that keeps the feed looking like the moodboard.'},
 
-{id:19,d:'2026-12-19',t:'9:00am',f:'Story Set',pl:'Community & Engagement',ph:'sell',ti:'This or that + care tip',
-copy:[['Frame 1','This or that: Cold plunge after / Lie down after'],['Frame 2','Quiz: "What\'s the hat made of?" Cotton / Merino wool ✓ / Polyester'],['Frame 3','CARE INSTRUCTIONS: Cold hand wash only. Lay flat to dry. Do not tumble dry. Do not bleach.'],['Frame 4','Link sticker: "Order early for Christmas"']],
-rev:1,note:'Revised 4 Dec (Mel): care instructions now exactly Mel\'s version. Frame 4 changed from "Last week to order" to "Order early for Christmas" so nobody feels they are too late.'},
+{id:19,d:'2026-12-19',t:'9:00am',f:'Carousel',pl:'Product & Material Education',ph:'sell',ti:'Care guide: looking after your Saunara hat',
+vis:'Calm flat-lays on linen and timber. The hat laid flat on a towel to dry, a bowl of cold water, soft light. Oat background, Melodrama headlines.',
+copy:[['CARE GUIDE.','How to look after your Saunara hat.'],['CARE INSTRUCTIONS.','Cold hand wash only. Lay flat to dry. Do not tumble dry. Do not bleach.'],['AFTER EVERY SESSION.','Let it dry flat before you pack it away.'],['MADE FOR THE SAUNA.','Designed for sauna use, not steam rooms.'],['LOOK AFTER IT.','And it will look after you, session after session. Shop now, link in bio 🤎']],
+cap:'A little care goes a long way 🤎\n\nCold hand wash only, lay flat to dry, no tumble dryer and no bleach. That\'s it.\n\nSave this so it\'s always handy.',
+tags:'#Saunara #SaunaHat #CareGuide #MerinoWool #SaunaAustralia',
+rev:1,note:'Revised 4 Dec (Mel): now a care-guide carousel with Mel\'s exact care instructions on slide 2. No other care instructions anywhere on the calendar contradict it (11 Dec Reel and 22 Dec FAQ match).'},
 
 {id:20,d:'2026-12-20',t:'8:30am',f:'Static Post',pl:'Community & Engagement',ph:'sell',ti:'Show us your ritual',
 copy:[['SHOW US YOUR SUNDAY SAUNA.','Tag @saunara.au in your sauna moments 🤎']],
