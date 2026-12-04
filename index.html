@@ -93,6 +93,8 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 64px}
 .fb button.pick{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px}
 .fb button.pick[aria-pressed=true].a{background:var(--olive);color:#fff;border-color:var(--olive)}
 .fb button.pick[aria-pressed=true].c{background:var(--bur);color:#fff;border-color:var(--bur)}
+.pick[aria-pressed=true].v,.pick[aria-pressed=true].r,.pick[aria-pressed=true].s,.pick[aria-pressed=true].p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.st.sc{background:#7A6350;color:#fff}.st.po{background:#3A2418;color:#fff}
 textarea,input[type=text]{width:100%;font:16px/1.45 Jost,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink)}
 .erow{display:grid;grid-template-columns:88px minmax(0,1fr) 44px;gap:6px;border-top:1px solid var(--line);padding:10px 0}
 .erow textarea{min-height:44px}.erow .del{border:1px solid var(--line);background:none;border-radius:10px;height:44px}
@@ -349,7 +351,7 @@ footer{font-size:13px;color:var(--soft);margin-top:30px}
   <div class="sh-body" id="shBody"></div>
 </aside>
 
-<script id="sf-state" type="application/json">{"fb": {"7": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "11": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "12": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "13": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "14": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "16": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "18": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "20": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "23": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "8": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "9": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "10": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "15": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "17": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "19": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "21": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "22": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}}, "chk": {}, "ed": {}, "add": {}, "del": {}}</script>
+<script id="sf-state" type="application/json">{"fb": {"12": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "18": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "20": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "23": {"s": "a", "m": "Approved by Mel (4 Dec)", "at": "2026-12-04T06:00:00Z"}, "8": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "9": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "10": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "15": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "17": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "19": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}, "22": {"s": "", "m": "Revised per Mel's feedback (4 Dec). Ready for her to check again.", "at": "2026-12-04T06:00:00Z"}}, "chk": {}, "ed": {}, "add": {}, "del": {}}</script>
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -539,7 +541,8 @@ const fmtD=d=>new Date(d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short
 const TODAY=new Date();const tk=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0')+'-'+String(TODAY.getDate()).padStart(2,'0');
 let filt='all';
 
-function stTag(p){if(p.lock)return '<span class="st">Scheduled</span>';const f=STATE.fb[p.id];if(f&&f.s==='a')return '<span class="st ok">Approved</span>';if(f&&f.s==='c')return '<span class="st ch">Changes</span>';if(STATE.add[p.id])return '<span class="st">New</span>';if(p.rev)return '<span class="st rv">Revised</span>';return '<span class="st">For review</span>'}
+const STS=[['r','For review',''],['a','Approved','ok'],['c','Needs changes','ch'],['v','Revised','rv'],['s','Scheduled','sc'],['p','Posted','po']];const STL=k=>(STS.find(x=>x[0]===k)||[])[1]||'No status';
+function stTag(p){const f=STATE.fb[p.id];if(f&&f.s){const x=STS.find(x=>x[0]===f.s);if(x)return `<span class="st ${x[2]}">${x[0]==='c'?'Changes':x[1]}</span>`}if(p.lock)return '<span class="st">Scheduled</span>';if(f&&f.s==='a')return '<span class="st ok">Approved</span>';if(f&&f.s==='c')return '<span class="st ch">Changes</span>';if(STATE.add[p.id])return '<span class="st">New</span>';if(p.rev)return '<span class="st rv">Revised</span>';return '<span class="st">For review</span>'}
 function tagHTML(p,big){const dim=filt!=='all'&&p.ph!==filt?' dim':'';return `<button class="tag${dim}" style="--c:${PH[p.ph].c}" data-id="${p.id}">${stTag(p)}<small>${big?fmtD(p.d)+' · ':''}${esc(p.t)} · ${esc(p.f)}</small>${esc(p.ti)}</button>`}
 
 function renderCal(){
@@ -624,10 +627,10 @@ function openPost(id,edit){
     if(p.f==='Reel'&&p.script&&p.script.length)h+=`<div class="blk"><h3>Reel script</h3>${p.script.map(s=>`<div class="shot"><span class="t">${rich(s[0])}</span><div>${rich(s[1])}${s[2]?`<br><i>${rich(s[2])}</i>`:''}</div></div>`).join('')}</div>`;
     h+=blkCopy(p);
     if(p.cap)h+=`<div class="blk"><h3>Caption <button class="copy" data-copy="cap">Copy caption</button></h3><div class="cap" id="capTxt">${rich(p.cap)}${p.tags?'\n\n'+esc(p.tags):''}</div></div>`;
-    if(!p.lock)h+=`<div class="fb"><h3 class="serif" style="font-size:22px">Feedback</h3><div class="btns"><button class="pick a" data-s="a" aria-pressed="${f.s==='a'}">Approve</button><button class="pick c" data-s="c" aria-pressed="${f.s==='c'}">Needs changes</button></div><textarea id="fbTxt" rows="3" placeholder="Comment for this post"></textarea><button class="save" id="fbSave" data-id="${p.id}">Save feedback</button><span class="msg" id="fbMsg"></span></div>`;
+    h+=`<div class="fb"><h3 class="serif" style="font-size:22px">Status &amp; feedback</h3><p style="margin:4px 0 0;color:var(--soft);font-size:14px">Status</p><div class="btns">${STS.map(x=>`<button class="pick ${x[0]}" data-s="${x[0]}" aria-pressed="${f.s===x[0]}">${x[1]}</button>`).join('')}</div><textarea id="fbTxt" rows="3" placeholder="Comment for this post"></textarea><button class="save" id="fbSave" data-id="${p.id}">Save feedback</button><span class="msg" id="fbMsg"></span></div>`;
   }
   const body=document.getElementById('shBody');body.innerHTML=h;body.scrollTop=0;
-  if(!edit&&!p.lock)document.getElementById('fbTxt').value=f.m||'';
+  if(!edit)document.getElementById('fbTxt').value=f.m||'';
   const sh=document.getElementById('sheet');sh.classList.add('open');sh.setAttribute('aria-hidden','false');document.getElementById('scrim').classList.add('open');
   sh.dataset.id=p.id;if(!edit)document.getElementById('shClose').focus();else document.getElementById('e-ti').focus();
 }
@@ -670,7 +673,7 @@ function fbText(){
   if(!rows.length&&!dels.length)return 'Hi Yesi, I have checked the Saunara calendar and have no new feedback.';
   let s='Hi Yesi, my feedback on the Saunara December calendar:\n\n';
   rows.forEach(p=>{const b=P.find(x=>String(x.id)===String(p.id)),f=mine(STATE.fb[p.id])?STATE.fb[p.id]:{},e=STATE.ed[p.id]||(STATE.add[p.id]?p:null);
-    s+=`• ${STATE.add[p.id]?'NEW POST · ':''}${fmtD(p.d)} ${p.t} · ${p.f} · ${p.ti}: ${f.s==='a'?'Approved':f.s==='c'?'Needs changes':'No status'}${f.m?'. '+f.m:''}\n`;
+    s+=`• ${STATE.add[p.id]?'NEW POST · ':''}${fmtD(p.d)} ${p.t} · ${p.f} · ${p.ti}: ${STL(f.s)}${f.m?'. '+f.m:''}\n`;
     if(e&&b){const ch=[];if(p.d!==b.d)ch.push('date '+fmtD(b.d)+' → '+fmtD(p.d));if(p.t!==b.t)ch.push('time '+b.t+' → '+p.t);if(p.f!==b.f)ch.push('format '+b.f+' → '+p.f);if(p.pl!==b.pl)ch.push('pillar → '+p.pl);if(ch.length)s+='   Changed: '+ch.join(', ')+'\n';}
     if(e){if(e.cap!==undefined&&(!b||e.cap!==b.cap))s+=`   Caption: ${e.cap}\n`;if(p.f==='Reel'&&e.script&&e.script.length)s+='   Script:\n'+e.script.map(x=>'   '+x.filter(Boolean).join(' | ')).join('\n')+'\n';if(e.copy&&e.copy.length)s+='   Copy:\n'+e.copy.map(x=>'   '+(Array.isArray(x)?x.filter(Boolean).join(': '):x)).join('\n')+'\n';}});
   dels.forEach(p=>{s+=`• DELETED: ${fmtD(p.d)} · ${p.f} · ${cur(p).ti}\n`});
